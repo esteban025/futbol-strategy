@@ -1,0 +1,27 @@
+.field-shell {
+  aspect-ratio: 2 / 3;
+  width: min(100%, 28rem);
+  max-height: calc(100vh - 2rem);
+}
+
+.field-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--field-line);
+}
+
+.field-background {
+  fill: var(--field-bg);
+}
+
+.field-lines {
+  stroke-width: 0.8;
+}
+
+@media (min-width: 1024px) {
+  .field-shell {
+    width: min(100%, 56rem);
+    max-height: calc(100vh - 4rem);
+  }
+}

@@ -1,1 +1,16 @@
 @import "tailwindcss";
+
+:root {
+  --field-bg: #d1fae5;
+  --field-line: #065f46;
+}
+
+[data-theme='dark'] {
+  --field-bg: #064e3b;
+  --field-line: #d1fae5;
+}
+
+[data-theme='light'] {
+  --field-bg: #d1fae5;
+  --field-line: #065f46;
+}

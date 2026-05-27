@@ -125,16 +125,16 @@ Anexos:
 
 **Tareas:**
 
-- `Field.tsx`: contenedor SVG con `viewBox` fijo y `preserveAspectRatio="xMidYMid meet"` para escalar sin deformar.
-- `FieldLines.tsx`: línea central, círculo central, área grande, área chica, punto penal, arcos y bandas laterales. Trazos finos, sin sombras ni gradientes (2D Flat Design).
-- Colores tomados de variables CSS (`--field-bg`, `--field-line`) que cambian con el tema.
-- Soporte orientación: vertical en mobile, horizontal opcional en desktop si simplifica la UI.
+- [✔] `Field.tsx`: contenedor SVG con `viewBox` fijo y `preserveAspectRatio="xMidYMid meet"` para escalar sin deformar.
+- [✔] `FieldLines.tsx`: línea central, círculo central, área grande, área chica, punto penal, arcos y bandas laterales. Trazos finos, sin sombras ni gradientes (2D Flat Design).
+- [✔] Colores tomados de variables CSS (`--field-bg`, `--field-line`) que cambian con el tema.
+- [✔] Soporte orientación: vertical en mobile, horizontal opcional en desktop si simplifica la UI.
 
 **Criterios de aceptación:**
 
-- La cancha es legible y proporcional en pantallas desde 360px hasta 1920px.
-- No hay elementos 3D, perspectivas, sombras realistas ni profundidad exagerada.
-- Cambia correctamente entre tema claro y oscuro.
+- [✔] La cancha es legible y proporcional en pantallas desde 360px hasta 1920px.
+- [✔] No hay elementos 3D, perspectivas, sombras realistas ni profundidad exagerada.
+- [✔] Cambia correctamente entre tema claro y oscuro.
 
 ---
 
