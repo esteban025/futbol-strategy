@@ -258,16 +258,16 @@ Anexos:
 
 **Tareas:**
 
-- Envolver el store con `persist` de `zustand/middleware` con clave `football-strategy:v1`.
-- Persistir: `teams`, `players`, `formation`, `playersPerTeam`, `theme`, `showNumbers`, `showPositions`.
-- Definir `version` y una función `migrate` mínima por si cambia la forma del estado.
-- Añadir botón **"Reset total"** en la sección General que limpia la clave de `localStorage` y vuelve a los defaults.
+- [✔] Envolver el store con `persist` de `zustand/middleware` con clave `football-strategy:v1`.
+- [✔] Persistir: `teams`, `players`, `formation`, `playersPerTeam`, `theme`, `showNumbers`, `showPositions`.
+- [✔] Definir `version` y una función `migrate` mínima por si cambia la forma del estado.
+- [✔] Añadir botón **"Reset total"** en la sección General que limpia la clave de `localStorage` y vuelve a los defaults.
 
 **Criterios de aceptación:**
 
-- Recargar la página conserva: posiciones de fichas, nombres y colores de equipos, formación seleccionada, tema y toggles visuales.
-- El botón "Reset total" deja la app como en la primera visita.
-- Una versión antigua de datos no rompe la app (se migra o se descarta).
+- [✔] Recargar la página conserva: posiciones de fichas, nombres y colores de equipos, formación seleccionada, tema y toggles visuales.
+- [✔] El botón "Reset total" deja la app como en la primera visita.
+- [✔] Una versión antigua de datos no rompe la app (se migra o se descarta).
 
 ---
 
