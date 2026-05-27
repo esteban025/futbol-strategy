@@ -9,6 +9,7 @@ import {
 import type { Coords } from '../types/field'
 import type { Player, Position, TeamSide } from '../types/player'
 import type { Team } from '../types/team'
+import { applyFormation } from '../utils/applyFormation'
 
 export type Theme = 'light' | 'dark'
 
@@ -138,6 +139,7 @@ export const useTacticsStore = create<TacticsStore>()((set) => ({
         ...state.formation,
         [team]: formationId,
       },
+      players: applyFormation(team, formationId, state.players),
     }))
   },
 

@@ -203,15 +203,15 @@ Anexos:
 
 **Tareas:**
 
-- `applyFormation(team, formationId, store)`: toma la formación de `constants/formations.ts` y actualiza `coords` y `position` de cada jugador del equipo indicado. El rival se posiciona en espejo de la formación elegida (o con su propia formación).
-- `FormationSelector`: dropdown/segmented con las formaciones disponibles según `playersPerTeam`.
-- Animar la transición de las fichas con `framer-motion` (`layout` + `transition`).
+- [✔] `applyFormation(team, formationId, store)`: toma la formación de `constants/formations.ts` y actualiza `coords` y `position` de cada jugador del equipo indicado. El rival se posiciona en espejo de la formación elegida (o con su propia formación).
+- [✔] `FormationSelector`: dropdown/segmented con las formaciones disponibles según `playersPerTeam`.
+- [✔] Animar la transición de las fichas con `framer-motion` (`layout` + `transition`).
 
 **Criterios de aceptación:**
 
-- Cambiar de `2-3-1` a `3-2-1` reposiciona al equipo local con animación fluida.
-- El equipo rival no se modifica al cambiar la formación del local.
-- Cambiar `playersPerTeam` actualiza la lista de formaciones disponibles.
+- [✔] Cambiar de `2-3-1` a `3-2-1` reposiciona al equipo local con animación fluida.
+- [✔] El equipo rival no se modifica al cambiar la formación del local.
+- [✔] Cambiar `playersPerTeam` actualiza la lista de formaciones disponibles.
 
 ---
 
