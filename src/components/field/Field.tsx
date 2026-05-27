@@ -19,8 +19,8 @@ export function Field() {
         <svg
           className="field-svg"
           role="img"
-          viewBox="0 0 100 150"
-          preserveAspectRatio="xMidYMid meet"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
           aria-labelledby="field-title field-description"
         >
           <title id="field-title">Cancha tactica 2D</title>
@@ -28,7 +28,7 @@ export function Field() {
             Cancha de futbol en vista superior con linea central, circulo
             central, areas, puntos penales, arcos y bandas laterales.
           </desc>
-          <rect className="field-background" width="100" height="150" rx="3" />
+          <rect className="field-background" width="100" height="100" rx="3" />
           <FieldLines />
         </svg>
         <PlayersLayer />

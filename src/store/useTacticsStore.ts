@@ -31,6 +31,10 @@ export type TacticsActions = {
   setPlayerPosition: (playerId: string, position: Position) => void
   setFormation: (team: TeamSide, formationId: FormationId) => void
   setTeam: (team: TeamSide, partial: Partial<Team>) => void
+  setPlayer: (
+    playerId: string,
+    partial: Partial<Pick<Player, 'number' | 'color' | 'borderColor'>>,
+  ) => void
   setPlayersPerTeam: (playersPerTeam: PlayersPerTeam) => void
   resetField: () => void
   resetAll: () => void
@@ -166,6 +170,19 @@ export const useTacticsStore = create<TacticsStore>()((set) => ({
         ),
       }
     })
+  },
+
+  setPlayer: (playerId, partial) => {
+    set((state) => ({
+      players: state.players.map((player) =>
+        player.id === playerId
+          ? {
+              ...player,
+              ...partial,
+            }
+          : player,
+      ),
+    }))
   },
 
   setPlayersPerTeam: (playersPerTeam) => {

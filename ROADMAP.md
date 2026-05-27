@@ -228,22 +228,22 @@ Anexos:
 
 **Tareas:**
 
-- Drawer lateral colapsable con animación `framer-motion`. En mobile ocupa hasta 85% del ancho; en desktop puede quedar fijo.
-- Botón flotante de apertura (icono de `lucide-react`).
-- Cerrado con tap fuera del drawer o swipe.
-- Secciones:
-  - **Equipos:** editar nombre, color principal y color de borde de local y rival.
-  - **Jugadores:** cambiar `playersPerTeam`, número y color por jugador, botón "Reset de posiciones".
-  - **Formación:** `FormationSelector` por equipo.
-  - **Visual:** toggles `showPositions`, `showNumbers`, switch de tema claro/oscuro.
-  - **General:** "Reiniciar cancha", "Reset táctico", "Configuración de jugadores".
-- Componentes UI base reutilizables en `components/ui/` con Tailwind y `lucide-react`.
+- [✔] Drawer lateral colapsable con animación `framer-motion`. En mobile ocupa hasta 85% del ancho; en desktop puede quedar fijo.
+- [✔] Botón flotante de apertura (icono de `lucide-react`).
+- [✔] Cerrado con tap fuera del drawer o swipe.
+- [✔] Secciones:
+  - [✔] **Equipos:** editar nombre, color principal y color de borde de local y rival.
+  - [✔] **Jugadores:** cambiar `playersPerTeam`, número y color por jugador, botón "Reset de posiciones".
+  - [✔] **Formación:** `FormationSelector` por equipo.
+  - [✔] **Visual:** toggles `showPositions`, `showNumbers`, switch de tema claro/oscuro.
+  - [✔] **General:** "Reiniciar cancha", "Reset táctico", "Configuración de jugadores".
+- [✔] Componentes UI base reutilizables en `components/ui/` con Tailwind y `lucide-react`.
 
 **Criterios de aceptación:**
 
-- El sidebar es totalmente funcional en una pantalla de 360px de ancho.
-- Tap targets mínimo 44×44px.
-- No bloquea el scroll de la cancha cuando está cerrado.
+- [✔] El sidebar es totalmente funcional en una pantalla de 360px de ancho.
+- [✔] Tap targets mínimo 44×44px.
+- [✔] No bloquea el scroll de la cancha cuando está cerrado.
 
 ---
 

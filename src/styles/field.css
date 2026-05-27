@@ -70,3 +70,10 @@
     max-height: calc(100vh - 4rem);
   }
 }
+
+@media (min-width: 1024px) and (min-height: 760px) {
+  .field-shell {
+    aspect-ratio: 3 / 2;
+    width: min(100%, 72rem);
+  }
+}
