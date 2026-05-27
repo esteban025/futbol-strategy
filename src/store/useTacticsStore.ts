@@ -1,0 +1,204 @@
+import { create } from 'zustand'
+
+import {
+  defaultFormationByPlayersPerTeam,
+  formations,
+  type FormationId,
+  type PlayersPerTeam,
+} from '../constants/formations'
+import type { Coords } from '../types/field'
+import type { Player, Position, TeamSide } from '../types/player'
+import type { Team } from '../types/team'
+
+export type Theme = 'light' | 'dark'
+
+export type TeamsState = Record<TeamSide, Team>
+export type FormationState = Record<TeamSide, FormationId>
+
+export type TacticsState = {
+  teams: TeamsState
+  players: Player[]
+  formation: FormationState
+  playersPerTeam: PlayersPerTeam
+  theme: Theme
+  showNumbers: boolean
+  showPositions: boolean
+}
+
+export type TacticsActions = {
+  movePlayer: (playerId: string, coords: Coords) => void
+  setPlayerPosition: (playerId: string, position: Position) => void
+  setFormation: (team: TeamSide, formationId: FormationId) => void
+  setTeam: (team: TeamSide, partial: Partial<Team>) => void
+  setPlayersPerTeam: (playersPerTeam: PlayersPerTeam) => void
+  resetField: () => void
+  resetAll: () => void
+  toggleTheme: () => void
+  setShowNumbers: (showNumbers: boolean) => void
+  setShowPositions: (showPositions: boolean) => void
+}
+
+export type TacticsStore = TacticsState & TacticsActions
+
+const DEFAULT_PLAYERS_PER_TEAM: PlayersPerTeam = 7
+
+const defaultTeams: TeamsState = {
+  local: {
+    name: 'Local',
+    color: '#10b981',
+    borderColor: '#ecfdf5',
+  },
+  rival: {
+    name: 'Rival',
+    color: '#f43f5e',
+    borderColor: '#fff1f2',
+  },
+}
+
+const createDefaultFormation = (
+  playersPerTeam: PlayersPerTeam,
+): FormationState => {
+  const formationId = defaultFormationByPlayersPerTeam[playersPerTeam]
+
+  return {
+    local: formationId,
+    rival: formationId,
+  }
+}
+
+const mirrorCoords = (coords: Coords): Coords => ({
+  x: 100 - coords.x,
+  y: 100 - coords.y,
+})
+
+const createPlayersForTeam = (
+  team: TeamSide,
+  formationId: FormationId,
+  teamConfig: Team,
+): Player[] => {
+  const slots = formations[formationId].slots
+
+  return slots.map((slot, index) => ({
+    id: `${team}-${index + 1}`,
+    team,
+    number: index + 1,
+    position: slot.position,
+    coords: team === 'rival' ? mirrorCoords(slot.coords) : { ...slot.coords },
+    color: teamConfig.color,
+    borderColor: teamConfig.borderColor,
+  }))
+}
+
+const createPlayers = (
+  teams: TeamsState,
+  formation: FormationState,
+): Player[] => [
+  ...createPlayersForTeam('local', formation.local, teams.local),
+  ...createPlayersForTeam('rival', formation.rival, teams.rival),
+]
+
+const createInitialState = (): TacticsState => {
+  const formation = createDefaultFormation(DEFAULT_PLAYERS_PER_TEAM)
+
+  return {
+    teams: defaultTeams,
+    players: createPlayers(defaultTeams, formation),
+    formation,
+    playersPerTeam: DEFAULT_PLAYERS_PER_TEAM,
+    theme: 'dark',
+    showNumbers: true,
+    showPositions: true,
+  }
+}
+
+export const useTacticsStore = create<TacticsStore>()((set) => ({
+  ...createInitialState(),
+
+  movePlayer: (playerId, coords) => {
+    set((state) => ({
+      players: state.players.map((player) =>
+        player.id === playerId
+          ? { ...player, coords: { ...coords } }
+          : player,
+      ),
+    }))
+  },
+
+  setPlayerPosition: (playerId, position) => {
+    set((state) => ({
+      players: state.players.map((player) =>
+        player.id === playerId ? { ...player, position } : player,
+      ),
+    }))
+  },
+
+  setFormation: (team, formationId) => {
+    set((state) => ({
+      formation: {
+        ...state.formation,
+        [team]: formationId,
+      },
+    }))
+  },
+
+  setTeam: (team, partial) => {
+    set((state) => {
+      const nextTeam = {
+        ...state.teams[team],
+        ...partial,
+      }
+
+      return {
+        teams: {
+          ...state.teams,
+          [team]: nextTeam,
+        },
+        players: state.players.map((player) =>
+          player.team === team
+            ? {
+                ...player,
+                color: partial.color ?? player.color,
+                borderColor: partial.borderColor ?? player.borderColor,
+              }
+            : player,
+        ),
+      }
+    })
+  },
+
+  setPlayersPerTeam: (playersPerTeam) => {
+    set((state) => {
+      const formation = createDefaultFormation(playersPerTeam)
+
+      return {
+        playersPerTeam,
+        formation,
+        players: createPlayers(state.teams, formation),
+      }
+    })
+  },
+
+  resetField: () => {
+    set((state) => ({
+      players: createPlayers(state.teams, state.formation),
+    }))
+  },
+
+  resetAll: () => {
+    set(createInitialState())
+  },
+
+  toggleTheme: () => {
+    set((state) => ({
+      theme: state.theme === 'dark' ? 'light' : 'dark',
+    }))
+  },
+
+  setShowNumbers: (showNumbers) => {
+    set({ showNumbers })
+  },
+
+  setShowPositions: (showPositions) => {
+    set({ showPositions })
+  },
+}))

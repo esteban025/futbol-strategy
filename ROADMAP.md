@@ -94,22 +94,22 @@ Anexos:
 
 **Tareas:**
 
-- Estado: `teams: { local: Team; rival: Team }`, `players: Player[]`, `formation: { local: FormationId; rival: FormationId }`, `playersPerTeam: 5 | 7 | 8 | 11`, `theme: "light" | "dark"`, `showNumbers: boolean`, `showPositions: boolean`.
-- Acciones:
-  - `movePlayer(playerId, coords)`
-  - `setPlayerPosition(playerId, position)` (para la lógica de detección y para fijar `ARQ`).
-  - `setFormation(team, formationId)`
-  - `setTeam(team, partial)`
-  - `setPlayersPerTeam(n)` (regenera jugadores con la formación por defecto correspondiente).
-  - `resetField()` (vuelve a colocar fichas según formación actual).
-  - `resetAll()` (restaura equipos, colores, formación y fichas a valores por defecto).
-  - `toggleTheme()`, `setShowNumbers(bool)`, `setShowPositions(bool)`.
-- Selectores derivados: `selectPlayersByTeam(team)`.
+- [✔] Estado: `teams: { local: Team; rival: Team }`, `players: Player[]`, `formation: { local: FormationId; rival: FormationId }`, `playersPerTeam: 5 | 7 | 8 | 11`, `theme: "light" | "dark"`, `showNumbers: boolean`, `showPositions: boolean`.
+- [✔] Acciones:
+  - [✔] `movePlayer(playerId, coords)`
+  - [✔] `setPlayerPosition(playerId, position)` (para la lógica de detección y para fijar `ARQ`).
+  - [✔] `setFormation(team, formationId)`
+  - [✔] `setTeam(team, partial)`
+  - [✔] `setPlayersPerTeam(n)` (regenera jugadores con la formación por defecto correspondiente).
+  - [✔] `resetField()` (vuelve a colocar fichas según formación actual).
+  - [✔] `resetAll()` (restaura equipos, colores, formación y fichas a valores por defecto).
+  - [✔] `toggleTheme()`, `setShowNumbers(bool)`, `setShowPositions(bool)`.
+- [✔] Selectores derivados: `selectPlayersByTeam(team)`.
 
 **Criterios de aceptación:**
 
-- Cualquier componente puede leer y mutar el estado sin prop-drilling.
-- Las acciones nunca mutan el array directamente (siempre `set` con nuevas referencias).
+- [✔] Cualquier componente puede leer y mutar el estado sin prop-drilling.
+- [✔] Las acciones nunca mutan el array directamente (siempre `set` con nuevas referencias).
 
 ---
 
