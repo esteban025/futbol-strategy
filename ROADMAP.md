@@ -179,16 +179,16 @@ Anexos:
 
 **Tareas:**
 
-- `zones.ts`: define rangos `{ xMin, xMax, yMin, yMax, position }` que cubren la cancha del equipo local (espejo automático para el rival).
-- `detectPosition(coords, team)`: recorre la matriz y devuelve la `Position` correspondiente.
-- `usePositionDetection`: se invoca al finalizar el drag, calcula la nueva posición y llama `setPlayerPosition`.
-- **Regla especial del arquero:** si `player.position === "ARQ"`, **no** se reasigna nunca. El arquero conserva su rol aunque se mueva al área rival.
+- [✔] `zones.ts`: define rangos `{ xMin, xMax, yMin, yMax, position }` que cubren la cancha del equipo local (espejo automático para el rival).
+- [✔] `detectPosition(coords, team)`: recorre la matriz y devuelve la `Position` correspondiente.
+- [✔] `usePositionDetection`: se invoca al finalizar el drag, calcula la nueva posición y llama `setPlayerPosition`.
+- [✔] **Regla especial del arquero:** si `player.position === "ARQ"`, **no** se reasigna nunca. El arquero conserva su rol aunque se mueva al área rival.
 
 **Criterios de aceptación:**
 
-- Al soltar una ficha de campo en zona LI/LD/MC/DC, la etiqueta se actualiza en tiempo real.
-- El arquero conserva siempre la etiqueta `ARQ`.
-- No hay falsos positivos en bordes de zona (cubrir bordes con `>=` / `<` consistente).
+- [✔] Al soltar una ficha de campo en zona LI/LD/MC/DC, la etiqueta se actualiza en tiempo real.
+- [✔] El arquero conserva siempre la etiqueta `ARQ`.
+- [✔] No hay falsos positivos en bordes de zona (cubrir bordes con `>=` / `<` consistente).
 
 ---
 

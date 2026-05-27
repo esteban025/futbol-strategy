@@ -8,6 +8,7 @@ import {
 } from '@dnd-kit/core'
 import type { ReactNode, RefObject } from 'react'
 
+import { usePositionDetection } from '../../hooks/usePositionDetection'
 import { useTacticsStore } from '../../store/useTacticsStore'
 import type { Coords } from '../../types/field'
 
@@ -21,6 +22,7 @@ const clampCoord = (value: number) => Math.min(100, Math.max(0, value))
 export function FieldDndContext({ children, fieldRef }: FieldDndContextProps) {
   const players = useTacticsStore((state) => state.players)
   const movePlayer = useTacticsStore((state) => state.movePlayer)
+  const detectPlayerPosition = usePositionDetection()
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -52,6 +54,7 @@ export function FieldDndContext({ children, fieldRef }: FieldDndContextProps) {
     }
 
     movePlayer(playerId, nextCoords)
+    detectPlayerPosition(playerId, nextCoords)
   }
 
   return (
