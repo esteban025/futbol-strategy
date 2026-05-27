@@ -1,11 +1,16 @@
 .field-shell {
   aspect-ratio: 2 / 3;
+  position: relative;
   width: min(100%, 28rem);
   max-height: calc(100vh - 2rem);
+  overflow: hidden;
+  border-radius: 1rem;
 }
 
 .field-svg {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   color: var(--field-line);
@@ -17,6 +22,45 @@
 
 .field-lines {
   stroke-width: 0.8;
+}
+
+.players-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.player-token {
+  position: absolute;
+  display: grid;
+  width: clamp(2.75rem, 8vmin, 4rem);
+  min-width: 44px;
+  height: clamp(2.75rem, 8vmin, 4rem);
+  min-height: 44px;
+  place-items: center;
+  border: 3px solid var(--player-border-color);
+  border-radius: 999px;
+  background: var(--player-color);
+  color: #ffffff;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.player-token:active,
+.player-token[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.player-token__number {
+  font-size: clamp(0.875rem, 2.2vmin, 1.25rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.player-token__position {
+  font-size: clamp(0.5rem, 1.4vmin, 0.75rem);
+  font-weight: 700;
+  line-height: 1;
 }
 
 @media (min-width: 1024px) {

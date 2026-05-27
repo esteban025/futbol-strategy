@@ -151,19 +151,19 @@ Anexos:
 
 **Tareas:**
 
-- `PlayerToken.tsx`: círculo con `color`, `borderColor`, número del jugador y etiqueta de posición. Tamaño definido en `vmin` o porcentaje del SVG para escalar. Variantes según `showNumbers` y `showPositions`.
-- `PlayersLayer.tsx`: itera `players` y posiciona cada ficha en `coords.x%`, `coords.y%` sobre la cancha.
-- `useDraggablePlayer`: configura `useDraggable` con sensores `PointerSensor` y `TouchSensor` (activationConstraint para evitar scrolls accidentales).
-- `FieldDndContext`: `DndContext` con `onDragEnd` que:
-  1. Convierte el delta del drag a coordenadas normalizadas 0–100.
-  2. Restringe el resultado dentro de la cancha (clamp).
-  3. Llama `movePlayer` en el store.
+- [✔] `PlayerToken.tsx`: círculo con `color`, `borderColor`, número del jugador y etiqueta de posición. Tamaño definido en `vmin` o porcentaje del SVG para escalar. Variantes según `showNumbers` y `showPositions`.
+- [✔] `PlayersLayer.tsx`: itera `players` y posiciona cada ficha en `coords.x%`, `coords.y%` sobre la cancha.
+- [✔] `useDraggablePlayer`: configura `useDraggable` con sensores `PointerSensor` y `TouchSensor` (activationConstraint para evitar scrolls accidentales).
+- [✔] `FieldDndContext`: `DndContext` con `onDragEnd` que:
+  1. [✔] Convierte el delta del drag a coordenadas normalizadas 0–100.
+  2. [✔] Restringe el resultado dentro de la cancha (clamp).
+  3. [✔] Llama `movePlayer` en el store.
 
 **Criterios de aceptación:**
 
-- Las fichas se arrastran con dedo en mobile y con mouse en desktop, sin lag perceptible.
-- Una ficha nunca sale del rectángulo de la cancha.
-- El estado del store refleja la nueva posición tras soltar.
+- [✔] Las fichas se arrastran con dedo en mobile y con mouse en desktop, sin lag perceptible.
+- [✔] Una ficha nunca sale del rectángulo de la cancha.
+- [✔] El estado del store refleja la nueva posición tras soltar.
 
 ---
 
